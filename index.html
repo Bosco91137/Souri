@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soutien au Prof. Kamto | Délibération Contentieux</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #046A38; /* Green */
+            --secondary: #CE1126; /* Red */
+            --accent: #FCD116; /* Yellow */
+            --light: #FFFFFF;
+            --dark: #000000;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f5f5;
+            padding-top: 80px;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--light);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .logo h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+            background-color: rgba(4, 106, 56, 0.1);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://tse3.mm.bing.net/th/id/OIF.mH77tW95WALPgDqOBuw9kg?r=0&rs=1&pid=ImgDetMain&o=7&rm=3');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            color: var(--light);
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin-bottom: 30px;
+            font-style: italic;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--light);
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Sections */
+        section {
+            padding: 60px 5%;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            margin: 10px auto;
+        }
+        
+        /* Home Section */
+        .home-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        /* News Section */
+        .news-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .news-item {
+            margin-bottom: 30px;
+        }
+        
+        .news-item h3 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .news-item p {
+            margin-bottom: 15px;
+        }
+        
+        .news-item a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .news-item a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Why Support Section */
+        .reasons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .reason-card {
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .reason-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .reason-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .reason-card h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        /* Donation Section */
+        .donation-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--light);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .donation-form {
+            margin-top: 30px;
+        }
+        
+        .donation-form input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        /* Total Collected Section */
+        .progress-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .total-amount {
+            font-size: 2.5rem;
+            color: var(--primary);
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .progress-bar {
+            height: 30px;
+            background-color: #e0e0e0;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            width: 0;
+            transition: width 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            font-weight: bold;
+        }
+        
+        .goal {
+            font-size: 1.2rem;
+            color: var(--secondary);
+        }
+        
+        /* Join Section */
+        .join-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: var(--light);
+            border-radius: 50%;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial-slide {
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin: 0 20px;
+            text-align: center;
+            display: none;
+        }
+        
+        .testimonial-slide.active {
+            display: block;
+            animation: fadeIn 1s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .testimonial-text:before,
+        .testimonial-text:after {
+            content: '"';
+            font-size: 2rem;
+            color: var(--primary);
+            opacity: 0.5;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #ccc;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+        
+        .testimonial-dot.active {
+            background-color: var(--primary);
+        }
+        
+        /* FAQ Section */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            background-color: var(--light);
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 20px;
+            background-color: var(--primary);
+            color: var(--light);
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        .faq-question i {
+            transition: transform 0.3s;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--light);
+            padding: 40px 5%;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: left;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: var(--light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: modalFadeIn 0.3s;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--secondary);
+        }
+        
+        /* Floating Donate Button */
+        .floating-donate-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--secondary);
+            color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            transition: all 0.3s;
+        }
+        
+        .floating-donate-btn:hover {
+            background-color: var(--primary);
+            transform: scale(1.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px;
+            }
+            
+            .logo h1 {
+                font-size: 1.2rem;
+            }
+            
+            nav {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 80px);
+                background-color: var(--light);
+                transition: left 0.3s;
+                z-index: 999;
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 20px;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            section {
+                padding: 40px 15px;
+            }
+            
+            .donation-container,
+            .progress-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Flag_of_Cameroon.svg/1200px-Flag_of_Cameroon.svg.png" alt="Logo">
+            <h1>Soutien au Prof. Kamto</h1>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav id="mainNav">
+            <ul>
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#news">Actualités</a></li>
+                <li><a href="#why">Pourquoi Soutenir</a></li>
+                <li><a href="#donate">Faire un Don</a></li>
+                <li><a href="#total">Total Collecté</a></li>
+                <li><a href="#join">Rejoignez-nous</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h2>Soutien Post-Délibération</h2>
+        <p>"Ne laisse jamais l'ennemi t'entraîner sur son terrain de jeu, toi ramène le sur tiens et tu gagneras."</p>
+        <a href="#donate" class="btn">Contribuez dès maintenant !</a>
+    </section>
+
+    <!-- Home Section -->
+    <section id="home">
+        <h2arrête à 14h. Toute personne qui souhaite soutenir le Prof. en cette phase décisve peut le faire.</p>
+            <p>Votre soutien financier nous aidera à couvrir les frais juridiques et logistiques pour cette étape cruciale du processus électoral.</p>
+            <a href="#donate" class="btn" style="margin-top: 20px;">Faire un Don</a>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news">
+        <h2 class="section-title">Actualités</h2>
+        <div class="news-container">
+            <div class="news-item">
+                <h3>Délibération du contentieux</h3>
+                <p>Après de longues heures de débats, le Conseil constitutionnel a annoncé qu'il se prononcera ce mardi 5 août à 15h sur les candidatures de Maurice Kamto et Dieudonné Yebga, présentées par le parti MANIDEM.</p>
+                <a href="https://actucameroun.com/2025/08/04/pluralite-dinvestiture-au-manidem-le-conseil-constitutionnel-va-trancher-mardi-5-aout/" target="_blank">Lire l'article complet</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Support Section -->
+    <section id="why">
+        <h2 class="section-title">Pourquoi Soutenir ?</h2>
+        <div class="reasons">
+            <div class="reason-card">
+                <i class="fas fa-balance-scale"></i>
+                <h3>Justice Électorale</h3>
+                <p>Soutenir le Prof. Kamto, c'est soutenir la justice et la transparence dans le processus électoral camerounais.</p>
+            </div>
+            <div class="reason-card">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>Engagement Citoyen</h3>
+                <p>Votre contribution montre votre engagement pour un changement démocratique au Cameroun.</p>
+            </div>
+            <div class="reason-card">
+                <i class="fas fa-landmark"></i>
+                <h3>Impact Politique</h3>
+                <p>Un soutien massif envoie un message fort sur la volonté du peuple pour une alternance politique.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Donation Section -->
+    <section id="donate">
+        <h2 class="section-title">Faire un Don</h2>
+        <div class="donation-container">
+            <p>Votre soutien financier est crucial pour cette étape décisive. Chaque contribution compte, peu importe le montant.</p>
+            <div class="donation-form">
+                <button id="payButton" class="btn">Faire un Don via Mobile Money</button>
+            </div>
+            <p style="margin-top: 20px; font-size: 0.9rem;">Minimum: 1,000 FCFA. Les dons sont sécurisés.</p>
+        </div>
+    </section>
+
+    <!-- Total Collected Section -->
+    <section id="total">
+        <h2 class="section-title">Total Collecté</h2>
+        <div class="progress-container">
+            <p>Montant déjà collecté pour soutenir la cause :</p>
+            <div class="total-amount" id="totalAmount">446,853 FCFA</div>
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+            <p class="goal">Objectif: 1,000,000 FCFA</p>
+        </div>
+    </section>
+
+    <!-- Join Section -->
+    <section id="join">
+        <h2 class="section-title">Rejoignez la Mobilisation</h2>
+        <div class="join-container">
+            <p>Suivez-nous sur les réseaux sociaux pour rester informé et participer à la mobilisation :</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/Maurice.kamto.officiel/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                
+            </div>
+         
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+        <h2 class="section-title">Témoignages & Soutiens</h2>
+        <div class="testimonials">
+            <div class="testimonial-slide active">
+                <p class="testimonial-text">Le Prof. Kamto représente l'espoir d'un Cameroun meilleur. Je soutiens sa candidature à 100% et j'encourage tous les Camerounais à faire de même.</p>
+                <p class="testimonial-author">- Jean, Douala</p>
+            </div>
+            <div class="testimonial-slide">
+                <p class="testimonial-text">Cette campagne de soutien montre notre unité en tant que peuple. Chaque franc compte pour assurer une justice équitable dans ce processus électoral.</p>
+                <p class="testimonial-author">- Marie, Yaoundé</p>
+            </div>
+            <div class="testimonial-slide">
+                <p class="testimonial-text">Nous croyons en la vision du Prof. Kamto pour notre pays. C'est pourquoi ma famille et moi avons contribué à cette collecte.</p>
+                <p class="testimonial-author">- Paul, Bafoussam</p>
+            </div>
+            <div class="testimonial-nav">
+                <div class="testimonial-dot active" data-slide="0"></div>
+                <div class="testimonial-dot" data-slide="1"></div>
+                <div class="testimonial-dot" data-slide="2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+        <h2 class="section-title">FAQ</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Comment vérifier que mon don est reçu ?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Vous recevrez une notification de confirmation de paiement de la part de votre opérateur mobile money. De plus, le montant total collecté est mis à jour en temps réel sur notre site.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Qui gère les fonds ?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Les fonds sont gérés par une équipe dédiée du parti MANIDEM, sous la supervision de responsables financiers expérimentés. Un compte rendu détaillé sera publié après la campagne.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Quand les résultats seront-ils publiés ?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Le Conseil constitutionnel a annoncé qu'il se prononcera ce mardi 5 août 2025 à 15h sur les candidatures.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#news">Actualités</a></li>
+                    <li><a href="#why">Pourquoi Soutenir</a></li>
+                    <li><a href="#donate">Faire un Don</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Ressources</h3>
+                <ul>
+                    <li><a href="#total">Total Collecté</a></li>
+                    <li><a href="#join">Rejoignez-nous</a></li>
+                    <li><a href="#testimonials">Témoignages</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Légal</h3>
+                <ul>
+                    <li><a href="#">Mentions légales</a></li>
+                    <li><a href="#">Politique de confidentialité</a></li>
+                    <li><a href="#">Clause de non-responsabilité</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Soutien au Prof. Maurice Kamto. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Donate Button -->
+    <div class="floating-donate-btn" id="floatingDonateBtn">
+        <i class="fas fa-hand-holding-heart"></i>
+    </div>
+
+    <!-- Donation Modal -->
+    <div class="modal" id="donationModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h3 style="color: var(--primary); margin-bottom: 20px;">Faire un Don</h3>
+            <p>Entrez le montant que vous souhaitez donner (minimum 1,000 FCFA) :</p>
+            <input type="number" id="donationAmount" placeholder="Montant en FCFA" min="1000">
+            <button id="modalPayButton" class="btn" style="width: 100%; margin-top: 15px;">Payer via Mobile Money</button>
+            <p style="margin-top: 15px; font-size: 0.8rem; color: #666;">Le paiement est sécurisé .</p>
+        </div>
+    </div>
+
+    <!-- Campay SDK -->
+    <script src="https://www.campay.net/sdk/js?app-id=t4-CJchgj_KuCtVpLMKZdXJBuxwi-8tniwJnD_jhPHow1doXKZx4BoSWU2Ib5uLO34wRiAf3gADlFnEAYKdZoQ"></script>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Testimonials Carousel
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const dots = document.querySelectorAll('.testimonial-dot');
+        
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+        
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+        
+        // Auto-rotate testimonials every 3 seconds
+        let slideInterval = setInterval(nextSlide, 3000);
+        
+        // Pause on hover
+        const testimonialContainer = document.querySelector('.testimonials');
+        testimonialContainer.addEventListener('mouseenter', () => {
+            clearInterval(slideInterval);
+        });
+        
+        testimonialContainer.addEventListener('mouseleave', () => {
+            slideInterval = setInterval(nextSlide, 3000);
+        });
+        
+        // Dot navigation
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                clearInterval(slideInterval);
+                showSlide(index);
+                slideInterval = setInterval(nextSlide, 3000);
+            });
+        });
+        
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                item.classList.toggle('active');
+                
+                // Close other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item && otherItem.classList.contains('active')) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+            });
+        });
+        
+        // Initialize progress bar
+        const totalAmount = 446853;
+        const goalAmount = 1000000;
+        const progressPercentage = (totalAmount / goalAmount) * 100;
+        
+        document.getElementById('progressBar').style.width = `${progressPercentage}%`;
+        
+        // Update total amount with formatting
+        document.getElementById('totalAmount').textContent = 
+            new Intl.NumberFormat('fr-FR').format(totalAmount) + ' FCFA';
+        
+        // Floating donate button
+        const floatingBtn = document.getElementById('floatingDonateBtn');
+        const donationModal = document.getElementById('donationModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalPayButton = document.getElementById('modalPayButton');
+        
+        floatingBtn.addEventListener('click', () => {
+            donationModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+        
+        closeModal.addEventListener('click', () => {
+            donationModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === donationModal) {
+                donationModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Campay Payment Integration
+        function initializeCampayPayment(amount) {
+            campay.options({
+                payButtonId: "payButton", // For the main button
+                description: "Don de soutien pour Prof. Kamto",
+                amount: amount.toString(),
+                currency: "XAF",
+                externalReference: "KAMTO_" + Date.now(),
+            });
+            
+            campay.onSuccess = function(data) { 
+                alert('Merci pour votre don ! Référence: ' + data.reference);
+                
+                // Update total collected (in a real app, this would come from server)
+                const newTotal = totalAmount + parseInt(amount);
+                const newPercentage = (newTotal / goalAmount) * 100;
+                
+                document.getElementById('totalAmount').textContent = 
+                    new Intl.NumberFormat('fr-FR').format(newTotal) + ' FCFA';
+                
+                document.getElementById('progressBar').style.width = `${newPercentage}%`;
+                document.getElementById('progressBar').textContent = `${Math.round(newPercentage)}%`;
+                
+                // Close modal if open
+                donationModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+            
+            campay.onFail = function(data) { 
+                alert('Paiement échoué. Veuillez réessayer. Référence: ' + data.reference);
+            }
+            
+            campay.onModalClose = function(data) { 
+                console.log('Modal fermé');
+            }
+        }
+        
+        // Initialize with default amount (1000)
+        initializeCampayPayment(1000);
+        
+        // Modal payment button
+        modalPayButton.addEventListener('click', () => {
+            const amount = document.getElementById('donationAmount').value;
+            
+            if (!amount || parseInt(amount) < 1000) {
+                alert('Veuillez entrer un montant valide (minimum 1,000 FCFA)');
+                return;
+            }
+            
+            // Reinitialize Campay with the new amount
+            initializeCampayPayment(amount);
+            
+            // Trigger the payment
+            document.getElementById('payButton').click();
+        });
+        
+        // Main pay button (with default amount)
+        document.getElementById('payButton').addEventListener('click', (e) => {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>
